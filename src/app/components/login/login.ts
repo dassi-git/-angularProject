@@ -33,7 +33,7 @@ export class Login {
     this.authService.login(this.credentials).subscribe({
       next: (response) => {
         this.isLoading = false;
-        if (response.user?.role === 'Admin') {
+        if (response.user?.role === 'Manager' || response.user?.role === 'Admin') {
           this.router.navigate(['/admin']);
         } else {
           this.router.navigate(['/cart']);

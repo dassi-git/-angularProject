@@ -1,81 +1,70 @@
-# Raffle System Frontend (Angular)
+# Chinese Auction Raffle System – Angular Client
 
-## Description
+![Angular](https://img.shields.io/badge/Angular-21-DD0031)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
+![Team project](https://img.shields.io/badge/team_project-4_developers-blue)
 
-A modern, responsive Single Page Application (SPA) built with Angular for managing and participating in Chinese Auctions. The frontend provides a polished user experience for browsing auctions, managing gifts, placing orders, and handling admin workflows.
+The front end of a raffle management system for Chinese auctions: participants browse donated gifts and buy tickets, and managers run the draw and track sales.
 
-## Core Tech Stack
+**Backend (ASP.NET Core Web API):** [dassi-git/api-projeckt](https://github.com/dassi-git/api-projeckt)
 
-- Angular 18+ (project is currently based on Angular 21)
-- TypeScript
-- RxJS
-- SCSS
+<!-- DEMO: drag a 20–40s screen recording here on github.com (catalog → add tickets to the cart → checkout → admin runs a raffle) -->
 
-## Professional Features
+## Features
 
-- **Lazy Loading**: Route-based code splitting for major features including admin pages, cart, and order history.
-- **Global Interceptors**: Centralized HTTP handling for:
-  - Auth token injection
-  - loading states
-  - HTTP error handling
-- **State Management**: Reactive data flow using RxJS Observables.
-- **Security**: Route protection via `AuthGuard` and `AdminGuard`.
-- **User Interface**:
-  - Dark/light mode support
-  - Toast notification system for user feedback
+**Participants**
+- Gift catalog with a ticket quantity selector
+- Cart, checkout and order history
+- Registration and login
 
-## Project Highlights
+**Managers** (`/admin`)
+- Donor and gift management
+- Running raffles per gift
+- Sales and purchases reports
 
-- Clean, component-based architecture
-- Standalone component usage for shared UI pieces like toast and loading overlay
-- Modular route configuration with lazy-loaded feature entry points
-- Global services for notifications, loading state, authentication, and error handling
+**General**
+- Dark / light theme, saved between visits
+- Toast notifications and a global loading overlay
 
-## Installation
+## Front-end architecture
 
-1. Clone the repository:
+- **Standalone components** with Angular signals and `computed` state for reactive filtering.
+- **Lazy loading** – the cart, order history and the whole admin area (dashboard and five pages) are separate chunks, loaded only when opened.
+- **Route guards** – `AuthGuard` protects the cart and orders; `AdminGuard` protects the admin area and all of its child routes.
+- **Functional HTTP interceptors**, applied to every request:
+  - `loadingInterceptor` – drives the global loading overlay
+  - `authInterceptor` – attaches the JWT
+  - `httpErrorInterceptor` – turns HTTP errors into user-facing messages
 
-```bash
-git clone <repository-url>
-cd angolar
-```
+## Getting started
 
-2. Install dependencies:
+Requirements: Node.js 20+, and the [API](https://github.com/dassi-git/api-projeckt) running locally.
 
 ```bash
+git clone https://github.com/dassi-git/-angularProject.git
+cd -angularProject
 npm install
+npm start          # http://localhost:4200
 ```
 
-3. Start the development server:
+The API address is set in `src/environments/environment.ts` (default `http://localhost:5226/api`, the API's development port).
 
-```bash
-npm start
+| Script | Purpose |
+|---|---|
+| `npm start` | Development server |
+| `npm run build` | Production build |
+
+## Project structure
+
+```
+src/app/
+  catalog/       Gift catalog and quantity selector
+  components/    Pages: cart, orders, login, admin (donors, gifts, raffles, reports), shared UI
+  services/      API services, auth, interceptors, loading and toast state
+  models/        TypeScript interfaces for API data
+  shared/        Directives
 ```
 
-4. Open the app in your browser:
+## Team
 
-```text
-http://localhost:4200
-```
-
-## Available Scripts
-
-- `npm start` — runs `ng serve` and starts the local dev server
-- `npm run build` — builds the application for production
-- `npm test` — runs unit tests
-
-## Notes
-
-- The repository uses standalone components and the Angular `provideHttpClient`/`withInterceptors` integration.
-- Global loading and error handling are applied through HTTP interceptors.
-- Route-level guards enforce authentication and admin access.
-
-## Recommended Workflow
-
-- Use the existing component structure for fast feature development.
-- Keep shared behavior in services and interceptors to avoid duplication.
-- Favor lazy-loaded routes for large admin and user pages.
-
----
-
-Built for a fast, secure, and maintainable raffle auction frontend experience.
+Built as a team project by [dassi-git](https://github.com/dassi-git), [chaya-git739](https://github.com/chaya-git739), [t0583243197](https://github.com/t0583243197) and [Tzippora-git](https://github.com/Tzippora-git).

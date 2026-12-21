@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
 
@@ -62,7 +62,6 @@ import { LoadingService } from '../../services/loading.service';
   ]
 })
 export class LoadingComponent {
+  private readonly loadingService = inject(LoadingService);
   readonly loading$ = this.loadingService.loading$;
-
-  constructor(private loadingService: LoadingService) {}
 }
