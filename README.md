@@ -8,7 +8,10 @@ The front end of a raffle management system for Chinese auctions: participants b
 
 **Backend (ASP.NET Core Web API):** [dassi-git/api-projeckt](https://github.com/dassi-git/api-projeckt)
 
-<!-- DEMO: drag a 20–40s screen recording here on github.com (catalog → add tickets to the cart → checkout → admin runs a raffle) -->
+<p align="center">
+  <img src="docs/demo.gif" alt="Buying raffle tickets, running the raffle as admin, the winner and the income report" width="900">
+</p>
+<p align="center"><sub>Demo with Hebrew and English subtitles · <a href="docs/demo.webm">sharper video (webm)</a></sub></p>
 
 ## Features
 
