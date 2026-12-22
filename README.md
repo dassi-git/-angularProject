@@ -6,7 +6,7 @@
 
 The front end of a raffle management system for Chinese auctions: participants browse donated gifts and buy tickets, and managers run the draw and track sales.
 
-**Backend (ASP.NET Core Web API):** [dassi-git/api-projeckt](https://github.com/dassi-git/api-projeckt)
+**Backend (ASP.NET Core Web API):** [dassi-git/raffle-management-api](https://github.com/dassi-git/raffle-management-api)
 
 <p align="center">
   <img src="docs/demo.gif" alt="Buying raffle tickets, running the raffle as admin, the winner and the income report" width="900">
@@ -41,11 +41,11 @@ The front end of a raffle management system for Chinese auctions: participants b
 
 ## Getting started
 
-Requirements: Node.js 20+, and the [API](https://github.com/dassi-git/api-projeckt) running locally.
+Requirements: Node.js 20+, and the [API](https://github.com/dassi-git/raffle-management-api) running locally.
 
 ```bash
-git clone https://github.com/dassi-git/-angularProject.git
-cd -angularProject
+git clone https://github.com/dassi-git/raffle-management-client.git
+cd raffle-management-client
 npm install
 npm start          # http://localhost:4200
 ```
